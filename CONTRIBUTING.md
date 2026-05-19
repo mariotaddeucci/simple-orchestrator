@@ -117,6 +117,7 @@ TUI and worker communicate with WebAPI via HTTP. Each component runs as an indep
   ├── api.py           Request/Response Pydantic models (shared with api-client)
   ├── settings.py      WebApiSettings, WorkerSettings, TuiSettings
   ├── schedule.py      compute_next_run() — next-run calculation (interval/cron)
+  ├── session_config_builder  builds SessionConfig from agent + global MCPs
   └── validators.py    ValidULID, ValidWorkdir, ValidAgentId, ...
 
   simple-orchestrator-database
@@ -126,8 +127,7 @@ TUI and worker communicate with WebAPI via HTTP. Each component runs as an indep
   └── OrchestratorApiClient  HTTP client; implements IOrchestratorClient
 
   simple-orchestrator-webapi
-  ├── FastAPI routes  delegates to OrchestratorDB (from database package)
-  └── session_config_builder  builds SessionConfig from agent + global MCPs in DB
+  └── FastAPI routes  delegates to OrchestratorDB (from database package)
 
   simple-orchestrator-worker
   ├── QueueRunner     dequeue/dispatch with concurrency control
