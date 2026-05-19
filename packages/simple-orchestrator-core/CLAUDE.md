@@ -27,6 +27,7 @@ Evolve schemas carefully — changes here ripple into `database`, `webapi`, `api
 | `src/simple_orchestrator_core/models/` | Domain models (SQLModel + plain Pydantic) |
 | `src/simple_orchestrator_core/api.py` | REST request/response shapes + `auth_headers()` |
 | `src/simple_orchestrator_core/settings.py` | `WebApiSettings`, `WorkerSettings`, `TuiSettings`, `FrontendSettings` |
+| `src/simple_orchestrator_core/session_config_builder.py` | `build_session_config(agent, queue_item)` → `SessionConfig` |
 | `src/simple_orchestrator_core/validators.py` | Shared validation helpers |
 | `src/simple_orchestrator_core/vendor_selector.py` | Parses `"vendor/model"` strings |
 | `src/simple_orchestrator_core/mcp_inputs.py` | MCP server configuration helpers |
