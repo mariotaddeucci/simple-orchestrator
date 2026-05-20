@@ -244,10 +244,12 @@ class MyVendor(BaseVendor):
         return [ModelInfo(id="my-model-v1", name="My Model v1", vendor="my_vendor")]
 
     async def execute_session(self, config: SessionConfig) -> AsyncIterator[Any]:
-        yield {"type": "text", "content": "Agent response..."}
+        async def _gen():
+            yield {"type": "text", "content": "Agent response..."}
+        return _gen()
 
     async def _run_session(self, session_id: str, config: SessionConfig) -> None:
-        async for _ in self.execute_session(config):
+        async for _ in await self.execute_session(config):
             pass
 
     async def _vendor_kill(self, session_id: str) -> None:

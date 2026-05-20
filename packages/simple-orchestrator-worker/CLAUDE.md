@@ -52,6 +52,8 @@ list_models() -> list[ModelInfo]
 
 Vendor-specific code stays in `vendors/` — never spread vendor details into `worker_runner.py`.
 
+**Note**: the `memory-tool` skill (save/list/get/delete memory) is documented but currently non-functional in distributed mode because corresponding REST endpoints are missing in `webapi` and parity methods are absent from `IOrchestratorClient`.
+
 ## Concurrency rules
 
 - `always_open_pr` (default True) — if the workdir is a git worktree, the worker appends an instruction to open a PR at the end of the prompt.
