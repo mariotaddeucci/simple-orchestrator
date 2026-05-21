@@ -54,6 +54,7 @@ Vendor-specific code stays in `vendors/` — never spread vendor details into `w
 
 ## Concurrency rules
 
+- `ORCHESTRATOR_TASK_ID` is injected into the vendor session environment from `item.id`.
 - `always_open_pr` (default True) — if the workdir is a git worktree, the worker appends an instruction to open a PR at the end of the prompt.
 - `max_active_sessions` caps how many vendor sessions run in parallel.
 - Sessions are serialized per resolved workdir (git remote → `~/simple-orchestrator/git/<hash>`; null → per-task temp dir) to avoid conflicts.

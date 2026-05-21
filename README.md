@@ -32,8 +32,8 @@ Designed for pipelines where a "delegator" agent distributes work to specialized
 | **Two execution modes** | Standalone (one command, automatic subprocesses) or distributed (REST API + remote worker). |
 | **Multi-vendor** | Supports `claude_code`, `opencode`, `github_copilot`, and `jules` as backends. |
 | **TUI** | Terminal interface with Queue, Agents, and Events tabs. Queue a task by selecting an agent from the list. |
-**Web Dashboard** | FastAPI + Jinja2 SSR dashboard with Alpine.js for real-time monitoring ("no-build" architecture). |
-| **Agent Skills** | Built-in skills for agents: `memory-tool` (persistent memory), `queue-tasks` (delegation), and `task-executor` (task lifecycle). |
+| **Web Dashboard** | FastAPI + Jinja2 SSR dashboard with Alpine.js for real-time monitoring ("no-build" architecture). |
+| **Agent Skills** | Built-in skills for agents: `memory-tool` (persistent memory - **currently non-functional at API level**), `queue-tasks` (delegation), and `task-executor` (task lifecycle). |
 
 ---
 
