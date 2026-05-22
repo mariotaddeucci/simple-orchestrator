@@ -57,7 +57,15 @@ class StandaloneClient:
         return await anyio.to_thread.run_sync(lambda: self._db.list_queue(status=status, agent_id=agent_id))
 
     async def enqueue(self, req: EnqueueRequest) -> QueueItem:
-        return await anyio.to_thread.run_sync(lambda: self._db.enqueue(req.agent_id, req.prompt, req.workdir))
+        return await anyio.to_thread.run_sync(
+            lambda: self._db.enqueue(
+                req.agent_id,
+                req.prompt,
+                req.workdir,
+                depends_on=req.depends_on,
+                item_id=req.item_id,
+            ),
+        )
 
     async def update_queue_item(self, item_id: str, req: QueueUpdateRequest) -> QueueItem:
         result = await anyio.to_thread.run_sync(lambda: self._db.update_queue_item_api(item_id, req))
