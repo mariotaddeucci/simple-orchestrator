@@ -50,7 +50,7 @@ class BaseVendor(ABC):
         is_git = await anyio.to_thread.run_sync(lambda: is_git_worktree(workdir))
 
         if self._settings.always_open_pr and is_git:
-            pr_instruction = "Ao finalizar as modificações, abra um Pull Request com o que foi alterado."
+            pr_instruction = "Upon completing the modifications, open a Pull Request with the changes made."
             if pr_instruction not in config.prompt:
                 new_values["prompt"] = f"{config.prompt}\n\n{pr_instruction}"
 
