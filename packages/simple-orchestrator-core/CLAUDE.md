@@ -44,7 +44,7 @@ Composes seven sub-protocols implemented by `OrchestratorDB`:
 
 **`ISessionRepository`** — `save_session`/`save`, `update_session_status`, `update_status`, `get_session`/`get`, `list_sessions`
 
-**`IMemoryRepository`** — `save_memory`, `get_memory`, `delete_memory`, `list_memories` (Note: `memory-tool` skill is currently non-functional as corresponding client/API methods are missing).
+**`IMemoryRepository`** — `save_memory`, `get_memory`, `delete_memory`, `list_memories`
 
 **`IWorkerRepository`** — `upsert_worker_heartbeat`, `list_alive_workers`
 
