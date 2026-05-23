@@ -1,4 +1,6 @@
-# Memory Tool
+# Memory Tool (DRAFT - NOT IMPLEMENTED)
+
+> **Note**: This skill is currently a design draft and is **non-functional**. The orchestrator API and worker do not yet support persistent memory tools.
 
 Use this skill to persist context, state, or notes between agent executions via the orchestrator's memory tools.
 
@@ -63,30 +65,3 @@ Use `delete_memory` to remove an entry when it is no longer needed:
 ```
 
 This is a no-op if the ID does not exist.
-
-## Typical memory workflow
-
-### Writing context at the end of a session
-
-Before finishing, call `save_memory` to record what was done and what should happen next:
-
-```json
-{
-  "agent_id": "reviewer",
-  "description": "Review checkpoint — 2025-05-03",
-  "content": "Reviewed src/payments/. Issues: missing input validation in charge.py:42. Next: check src/auth/."
-}
-```
-
-### Reading context at the start of a new session
-
-At the beginning of a new run, call `list_memories` for your agent ID, then `get_memory` on the most relevant entry to restore context:
-
-1. `list_memories({ "agent_id": "reviewer" })` — scan descriptions.
-2. `get_memory({ "memory_id": "..." })` — load the full content.
-3. Continue from where you left off.
-
-### Replacing a stale memory
-
-1. `save_memory(...)` — write the updated entry, note the new `memory_id`.
-2. `delete_memory({ "memory_id": "<old_id>" })` — remove the outdated entry.
