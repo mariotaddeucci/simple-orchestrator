@@ -40,7 +40,7 @@ Composes seven sub-protocols implemented by `OrchestratorDB`:
 
 **`IAgentRepository`** — `list_agents`, `get_agent`, `upsert_agent`, `delete_agent`
 
-**`IQueueRepository`** — `enqueue`, `list_queue`, `get_queue_item`, `update_queue_item`, `update_queue_item_api`, `cancel_queue_item`, `reset_to_pending`, `add_task_note`, `has_duplicate_pending`, `dequeue_next`, `cleanup_old_completed_items`
+**`IQueueRepository`** — `enqueue`, `list_queue`, `get_queue_item`, `update_queue_item`, `update_queue_item_api`, `cancel_queue_item`, `reset_to_pending`, `add_task_note`, `has_duplicate_pending`, `dequeue_next`, `cleanup_old_completed_items`, `_try_claim`, `_get_dep_statuses`
 
 **`ISessionRepository`** — `save_session`/`save`, `update_session_status`, `update_status`, `get_session`/`get`, `list_sessions`
 
